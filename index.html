@@ -9,10 +9,9 @@
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#edf2f6,#f8f6f0);color:#172b3d;display:grid;place-items:center;padding:22px}
     .card{width:min(100%,520px);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 55px #102b4620}
-    header{background:#102b46;color:#fff;text-align:center;padding:30px 22px 26px}
-    .mark{width:58px;height:58px;border:1px solid #d6b56c;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;color:#e5c77f;font-size:25px;font-weight:bold}
-    h1{font-size:23px;margin:0 0 8px}
-    header p{margin:0;color:#d8e1e9;font-size:14px}
+    header{background:#102b46;color:#fff;text-align:center;padding:0 0 18px}
+    .brand-banner{display:block;width:100%;height:auto}
+    header p{margin:14px 18px 0;color:#fff;font-size:14px}
     main{padding:26px 24px 28px}
     .bank{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;background:#f2f5f7;border-radius:14px;margin-bottom:22px}
     .bank small,.label{display:block;color:#687887;font-size:13px;margin-bottom:5px}
@@ -23,14 +22,16 @@
     button:active{transform:scale(.99)}
     #status{text-align:center;color:#28734c;font-size:13px;min-height:20px;margin-top:10px}
     .note{text-align:center;color:#778591;font-size:12px;line-height:1.8;margin:18px 0 0}
+    .guide{padding:0 20px 24px;text-align:center}
+    .guide h2{font-size:16px;color:#102b46;margin:4px 0 14px}
+    .guide img{display:block;width:100%;height:auto;border:1px solid #e2e7eb;border-radius:14px}
     footer{text-align:center;padding:0 20px 22px;color:#9aa5ae;font-size:11px}
   </style>
 </head>
 <body>
   <article class="card">
     <header>
-      <div class="mark">EG</div>
-      <h1>شركة إيجيبت جولد للاستيراد والتصدير</h1>
+      <img class="brand-banner" src="egypt-gold-banner.jpeg" alt="EGYPT GOLD Mobile Accessories">
       <p>بيانات التحويل البنكي</p>
     </header>
     <main>
@@ -45,6 +46,10 @@
       </section>
       <p class="note">يرجى التأكد من اسم المستفيد وبيانات التحويل قبل تأكيد العملية.</p>
     </main>
+    <section class="guide">
+      <h2>طريقة إدخال رقم الآيبان في تطبيق البنك</h2>
+      <img src="transfer-guide.jpeg" alt="صورة توضيحية لإدخال رقم الآيبان في تطبيق البنك">
+    </section>
     <footer>إيجيبت جولد للاستيراد والتصدير</footer>
   </article>
   <script>
