@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <title>بيانات التحويل البنكي | إيجيبت جولد</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#edf2f6,#f8f6f0);color:#172b3d;display:grid;place-items:center;padding:22px}
+    .card{width:min(100%,520px);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 55px #102b4620}
+    header{background:#102b46;color:#fff;text-align:center;padding:0 0 18px}
+    .brand-banner{display:block;width:100%;height:auto}
+    header p{margin:14px 18px 0;color:#fff;font-size:14px}
+    main{padding:26px 24px 28px}
+    .bank{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;background:#f2f5f7;border-radius:14px;margin-bottom:22px}
+    .bank small,.label{display:block;color:#687887;font-size:13px;margin-bottom:5px}
+    .bank strong{font-size:17px}
+    .iban-box{border:1px solid #dce3e8;border-radius:14px;padding:16px}
+    .iban{font-family:Arial,sans-serif;direction:ltr;text-align:center;font-size:clamp(14px,3.8vw,20px);font-weight:bold;letter-spacing:.2px;white-space:nowrap;overflow-x:auto;overflow-wrap:normal;color:#102b46;margin:12px 0 17px}
+    button{width:100%;border:0;border-radius:12px;background:#c6a45c;color:#172b3d;font-weight:bold;font-size:16px;padding:14px;cursor:pointer}
+    button:active{transform:scale(.99)}
+    #status{text-align:center;color:#28734c;font-size:13px;min-height:20px;margin-top:10px}
+    .note{text-align:center;color:#778591;font-size:12px;line-height:1.8;margin:18px 0 0}
+    .guide{padding:0 20px 24px;text-align:center}
+    .guide h2{font-size:16px;color:#102b46;margin:4px 0 14px}
+    .guide img{display:block;width:100%;height:auto;border:1px solid #e2e7eb;border-radius:14px}
+    footer{text-align:center;padding:0 20px 22px;color:#9aa5ae;font-size:11px}
+  </style>
+</head>
+<body>
+  <article class="card">
+    <header>
+      <img class="brand-banner" src="egypt-gold-banner.jpeg" alt="EGYPT GOLD Mobile Accessories">
+      <p>بيانات التحويل البنكي</p>
+    </header>
+    <main>
+      <section class="bank">
+        <div><small>البنك</small><strong>البنك التجاري الدولي – CIB</strong></div>
+      </section>
+      <section class="iban-box">
+        <span class="label">رقم الحساب الدولي (IBAN)</span>
+        <div class="iban" id="iban">610010010200000100036829766</div>
+        <button type="button" onclick="copyIban()">نسخ رقم الحساب</button>
+        <div id="status" role="status" aria-live="polite"></div>
+      </section>
+      <p class="note">يرجى التأكد من اسم المستفيد وبيانات التحويل قبل تأكيد العملية.</p>
+    </main>
+    <section class="guide">
+      <h2>طريقة إدخال رقم الآيبان في تطبيق البنك</h2>
+      <img src="transfer-guide.jpeg" alt="صورة توضيحية لإدخال رقم الآيبان في تطبيق البنك">
+    </section>
+    <footer>إيجيبت جولد للاستيراد والتصدير</footer>
+  </article>
+  <script>
+    async function copyIban(){
+      const value=document.getElementById('iban').textContent.trim();
+      const status=document.getElementById('status');
+      try{
+        await navigator.clipboard.writeText(value);
+        status.textContent='تم نسخ رقم الحساب بنجاح';
+      }catch(e){
+        const area=document.createElement('textarea');
+        area.value=value;document.body.appendChild(area);area.select();
+        document.execCommand('copy');area.remove();
+        status.textContent='تم نسخ رقم الحساب';
+      }
+    }
+  </script>
+</body>
+</html>
