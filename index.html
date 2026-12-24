@@ -17,9 +17,8 @@
     .bank{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;background:#f2f5f7;border-radius:14px;margin-bottom:22px}
     .bank small,.label{display:block;color:#687887;font-size:13px;margin-bottom:5px}
     .bank strong{font-size:17px}
-    .cib{font-weight:bold;color:#a52232;letter-spacing:1px;font-size:20px}
     .iban-box{border:1px solid #dce3e8;border-radius:14px;padding:16px}
-    .iban{font-family:Arial,sans-serif;direction:ltr;text-align:center;font-size:clamp(16px,4vw,20px);font-weight:bold;letter-spacing:.4px;overflow-wrap:anywhere;color:#102b46;margin:12px 0 17px}
+    .iban{font-family:Arial,sans-serif;direction:ltr;text-align:center;font-size:clamp(14px,3.8vw,20px);font-weight:bold;letter-spacing:.2px;white-space:nowrap;overflow-x:auto;overflow-wrap:normal;color:#102b46;margin:12px 0 17px}
     button{width:100%;border:0;border-radius:12px;background:#c6a45c;color:#172b3d;font-weight:bold;font-size:16px;padding:14px;cursor:pointer}
     button:active{transform:scale(.99)}
     #status{text-align:center;color:#28734c;font-size:13px;min-height:20px;margin-top:10px}
@@ -37,11 +36,10 @@
     <main>
       <section class="bank">
         <div><small>البنك</small><strong>البنك التجاري الدولي – CIB</strong></div>
-        <div class="cib">CIB</div>
       </section>
       <section class="iban-box">
         <span class="label">رقم الحساب الدولي (IBAN)</span>
-        <div class="iban" id="iban">EG610010010200000100036829766</div>
+        <div class="iban" id="iban">610010010200000100036829766</div>
         <button type="button" onclick="copyIban()">نسخ رقم الحساب</button>
         <div id="status" role="status" aria-live="polite"></div>
       </section>
